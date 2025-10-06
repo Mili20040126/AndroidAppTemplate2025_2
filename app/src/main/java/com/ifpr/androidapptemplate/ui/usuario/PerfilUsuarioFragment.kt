@@ -33,11 +33,13 @@ class PerfilUsuarioFragment : Fragment() {
     private lateinit var registerEnderecoEditText: EditText
     private lateinit var registerPasswordEditText: EditText
     private lateinit var registerConfirmPasswordEditText: EditText
+
+    private lateinit var registerTelefoneEditText: EditText
+
     private lateinit var registerButton: Button
     private lateinit var sairButton: Button
     private lateinit var usersReference: DatabaseReference
     private lateinit var auth: FirebaseAuth
-
 
     // This property is only valid between onCreateView and
     // onDestroyView.
@@ -57,6 +59,7 @@ class PerfilUsuarioFragment : Fragment() {
         registerNameEditText = view.findViewById(R.id.registerNameEditText)
         registerEmailEditText = view.findViewById(R.id.registerEmailEditText)
         registerEnderecoEditText = view.findViewById(R.id.registerEnderecoEditText)
+        registerTelefoneEditText = view.findViewById(R.id.registerTelefoneEditText)
         registerPasswordEditText = view.findViewById(R.id.registerPasswordEditText)
         registerConfirmPasswordEditText = view.findViewById(R.id.registerConfirmPasswordEditText)
         registerButton = view.findViewById(R.id.salvarButton)
@@ -65,9 +68,17 @@ class PerfilUsuarioFragment : Fragment() {
         try {
             usersReference = FirebaseDatabase.getInstance().getReference("users")
         } catch (e: Exception) {
-            Log.e("DatabaseReference", "Erro ao obter referência para o Firebase DatabaseReference", e)
+            Log.e(
+                "DatabaseReference",
+                "Erro ao obter referência para o Firebase DatabaseReference",
+                e
+            )
             // Trate o erro conforme necessário, por exemplo:
-            Toast.makeText(context, "Erro ao acessar o Firebase DatabaseReference", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                "Erro ao acessar o Firebase DatabaseReference",
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
         // Acessar currentUser
@@ -113,8 +124,8 @@ class PerfilUsuarioFragment : Fragment() {
         // Exibe os dados do usuario logado, se disponivel
 
         // Acessar currentUser
-        var userFirebase = auth.currentUser
-        if(userFirebase != null){
+        val userFirebase = auth.currentUser
+        if (userFirebase != null) {
             registerNameEditText.setText(userFirebase.displayName)
             registerEmailEditText.setText(userFirebase.email)
 
@@ -138,7 +149,9 @@ class PerfilUsuarioFragment : Fragment() {
                     val usuario = snapshot.getValue(Usuario::class.java)
                     usuario?.let {
                         registerEnderecoEditText.setText(it.endereco ?: "")
+                        registerTelefoneEditText.setText(it.telefone ?: "")
                     }
+
                 }
             }
 
@@ -151,6 +164,7 @@ class PerfilUsuarioFragment : Fragment() {
     private fun updateUser() {
         val name = registerNameEditText.text.toString().trim()
         val endereco = registerEnderecoEditText.text.toString().trim()
+        val telefone = registerTelefoneEditText.text.toString().trim()
 
         // Acessar currentUser
         val user = auth.currentUser
@@ -158,45 +172,62 @@ class PerfilUsuarioFragment : Fragment() {
         // Verifica se o usuário atual já está definido
         if (user != null) {
             // Se o usuário já existe, atualiza os dados
-            updateProfile(user, name, endereco)
+            updateProfile(user, name, endereco, telefone)
         } else {
-            Toast.makeText(context, "Não foi possível encontrar o usuário logado", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                "Não foi possível encontrar o usuário logado",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
-    private fun updateProfile(user: FirebaseUser?, displayName: String, endereco: String) {
+    private fun updateProfile(
+        user: FirebaseUser?,
+        displayName: String,
+        endereco: String,
+        telefone: String
+    ) {
         val profileUpdates = UserProfileChangeRequest.Builder()
             .setDisplayName(displayName)
             .build()
 
-        val usuario = Usuario(user?.uid.toString() , displayName, user?.email, endereco, )
+        val usuario = Usuario(user?.uid, displayName, user?.email, endereco, telefone)
+
 
         user?.updateProfile(profileUpdates)
             ?.addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     saveUserToDatabase(usuario)
-                    Toast.makeText(context, "Nome do usuario alterado com sucesso.",
-                        Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context, "Perfil atualizado com sucesso.",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 } else {
-                    Toast.makeText(context, "Não foi possivel alterar o nome do usuario.",
-                        Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        context, "Não foi possível atualizar o perfil.",
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
     }
 
     private fun saveUserToDatabase(usuario: Usuario) {
-        if (usuario.key != null) {
-            usersReference.child(usuario.key.toString()).setValue(usuario)
+        val uid = auth.currentUser?.uid
+        if (uid != null) {
+            usersReference.child(uid).setValue(usuario)
                 .addOnSuccessListener {
-                    Toast.makeText(context, "Usuario atualizado com sucesso!", Toast.LENGTH_SHORT)
+                    Toast.makeText(context, "Usuário atualizado com sucesso!", Toast.LENGTH_SHORT)
                         .show()
                     requireActivity().supportFragmentManager.popBackStack()
                 }
                 .addOnFailureListener {
-                    Toast.makeText(context, "Falha ao atualizar o usuario", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Falha ao atualizar o usuário", Toast.LENGTH_SHORT)
+                        .show()
                 }
         } else {
-            Toast.makeText(context, "ID invalido", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, "ID inválido ou usuário não logado", Toast.LENGTH_SHORT).show()
         }
     }
 }
+
