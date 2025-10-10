@@ -5,6 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:padding="24dp"
     tools:context=".ui.dashboard.DashboardFragment">
 
 
@@ -14,8 +15,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="32dp"
         android:textAlignment="center"
-        android:textSize="20sp"
-        android:text="Cadastro de ..."
+        android:textSize="24sp"
+        android:textColor="#138d77"
+        android:textStyle="bold"
+        android:text="Cadastro de Novo Produto"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -38,6 +41,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
+        android:backgroundTint="#138d77"
         android:text="Selecionar Imagem"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -45,21 +49,104 @@
 
 
     <EditText
-        android:id="@+id/enderecoItemEditText"
+        android:id="@+id/tituloEditText"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="Endereço"
+        android:layout_height="50dp"
+        android:layout_marginTop="45dp"
+        android:backgroundTint="#b4b4b4"
+        android:hint="Título"
+        android:padding="12dp"
+        android:textColor="#333333"
+        android:textColorHint="#999999"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/button_select_image" />
 
 
+    <EditText
+        android:id="@+id/autorEditText"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#b4b4b4"
+        android:hint="Autor"
+        android:padding="12dp"
+        android:textColor="#333333"
+        android:textColorHint="#999999"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tituloEditText" />
+
+    <EditText
+        android:id="@+id/anoPublicacaoEditText"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#b4b4b4"
+        android:hint="Ano Publicação"
+        android:padding="12dp"
+        android:textColor="#333333"
+        android:textColorHint="#999999"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/autorEditText" />
+
+    <EditText
+        android:id="@+id/edicaoEditText"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#b4b4b4"
+        android:hint="Edição"
+        android:padding="12dp"
+        android:textColor="#333333"
+        android:textColorHint="#999999"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/anoPublicacaoEditText" />
+
+    <EditText
+        android:id="@+id/numeroDePaginasEditText"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#b4b4b4"
+        android:hint="Número de Páginas"
+        android:padding="12dp"
+        android:textColor="#333333"
+        android:textColorHint="#999999"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/edicaoEditText" />
+
+    <EditText
+        android:id="@+id/descricaoEditText"
+        android:layout_width="0dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="5dp"
+        android:backgroundTint="#b4b4b4"
+        android:hint="Descrição"
+        android:padding="12dp"
+        android:textColor="#333333"
+        android:textColorHint="#999999"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/numeroDePaginasEditText" />
+
     <Button
         android:id="@+id/salvarItemButton"
         android:layout_width="0dp"
+        android:layout_marginTop="180dp"
         android:layout_height="wrap_content"
+        android:backgroundTint="#138d77"
         android:text="Salvar"
-        app:layout_constraintTop_toBottomOf="@id/enderecoItemEditText"
+        app:layout_constraintTop_toBottomOf="@id/descricaoEditText"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
