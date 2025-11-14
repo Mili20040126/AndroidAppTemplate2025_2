@@ -3,13 +3,18 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:background="@drawable/notification_bg"
+    android:elevation="4dp">
 
     <TextView
         android:id="@+id/status_text"
         android:text="Status do pedido"
         android:textStyle="bold"
-        android:textSize="16sp"
+        android:textSize="18sp"
+        android:textColor="#138d77"
+        android:layout_marginBottom="8dp"
+        android:fontFamily="sans-serif-medium"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"/>
 
@@ -17,8 +22,18 @@
         android:id="@+id/progress_bar"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="10dp"
+        android:layout_height="12dp"
         android:progress="33"
         android:max="100"
-        android:progressDrawable="@drawable/progress_bar_drawable" />
+        android:progressDrawable="@drawable/progress_bar_style"
+        android:indeterminateOnly="false" />
+
+    <TextView
+        android:id="@+id/status_description"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Preparando o pedido..."
+        android:textColor="#555555"
+        android:textSize="14sp"
+        android:layout_marginTop="8dp"/>
 </LinearLayout>

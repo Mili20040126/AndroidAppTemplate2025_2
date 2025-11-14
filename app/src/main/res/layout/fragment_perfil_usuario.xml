@@ -66,8 +66,9 @@
         android:layout_height="wrap_content"
         android:hint="Telefone"
         android:inputType="phone"
-        android:layout_marginTop="8dp"
-        tools:ignore="MissingConstraints" />
+        tools:ignore="MissingConstraints"
+        tools:layout_editor_absoluteX="16dp"
+        tools:layout_editor_absoluteY="161dp" />
 
     <EditText
         android:id="@+id/registerPasswordEditText"
