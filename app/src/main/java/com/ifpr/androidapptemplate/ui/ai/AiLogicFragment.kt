@@ -22,6 +22,13 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.drawToBitmap
 import com.bumptech.glide.Glide
 import com.google.firebase.ai.type.content
+import android.graphics.Bitmap
+import android.net.Uri
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.view.drawToBitmap
+import com.bumptech.glide.Glide
+import com.google.firebase.ai.type.content
 
 class AiLogicFragment : Fragment() {
 
@@ -29,6 +36,9 @@ class AiLogicFragment : Fragment() {
     private lateinit var resultText: TextView
     private lateinit var generateButton: Button
     private lateinit var model: GenerativeModel
+    private lateinit var imageButton: Button
+    private var imageUri: Uri? = null
+    private lateinit var itemImageView: ImageView
 
     private lateinit var imageButton: Button
     private var imageUri: Uri? = null
